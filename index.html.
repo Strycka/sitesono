@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sono-metro da [Nome Dela]</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            transition: background 0.5s;
+            background: #fdfcf0; /* Cor inicial acordada */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        input[type=range] {
+            width: 80%;
+            margin: 20px 0;
+        }
+        h1 { color: #333; }
+        #status { font-size: 1.5rem; font-weight: bold; margin-top: 10px; }
+        #emoji { font-size: 4rem; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Soninho?</h1>
+        <p>princesa fofia, o quanto você tá com sono agora?</p>
+        
+        <div id="emoji">💃</div>
+        <input type="range" id="sonoSlider" min="0" max="10" value="0">
+        <div id="status">0/10 - Tô ligadona!</div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('sonoSlider');
+        const status = document.getElementById('status');
+        const emoji = document.getElementById('emoji');
+        const body = document.body;
+
+        const frases = [
+            "0/10 - Tô ligada",
+            "1/10 - Começando a relaxar...",
+            "2/10 - O bocejo veio...",
+            "3/10 - Olho pesando um pouquinho.",
+            "4/10 - acho que vou fazer meu leite",
+            "5/10 - Meio caminho pro sono.",
+            "6/10 - O remédio tá batendo!",
+            "7/10 - Quase la...",
+            "8/10 - uhum.",
+            "9/10 - soko.",
+            "10/10 - somons. 💤"
+        ];
+
+        const emojis = ["💃", "😊", "🥱", "☁️", "🛋️", "☕", "💊", "🌙", "🧸", "🌌", "😴"];
+        const cores = ["#fdfcf0", "#fef9e7", "#fcf3cf", "#f9e79f", "#ebdef0", "#d7bde2", "#af7ac5", "#76448a", "#4a235a", "#1b2631", "#0b132b"];
+
+        slider.oninput = function() {
+            const v = this.value;
+            status.innerHTML = frases[v];
+            emoji.innerHTML = emojis[v];
+            body.style.background = cores[v];
+        }
+    </script>
+</body>
+</html>
